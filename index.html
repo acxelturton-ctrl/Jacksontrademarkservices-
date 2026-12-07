@@ -129,16 +129,17 @@
   .header-actions{display:flex;align-items:center;gap:10px;}
   .header-phone{
     display:flex;align-items:center;gap:8px;
-    font-family:'Overpass';font-weight:800;font-size:.95rem;letter-spacing:.01em;
+    font-family:'Overpass';font-weight:800;font-size:1.3rem;letter-spacing:.01em;
     color:var(--blue);background:transparent;
     padding:10px 6px;border-radius:6px;border:0;
     text-decoration:none;white-space:nowrap;
   }
-  .header-phone svg{width:18px;height:18px;flex-shrink:0;}
+  .header-phone svg{width:26px;height:26px;flex-shrink:0;}
   .header-phone:hover, .header-phone:focus-visible{color:var(--blue-mid);}
   @media (max-width:480px){
     .header-phone span{display:none;}
-    .header-phone{padding:12px;}
+    .header-phone{padding:10px;}
+    .header-phone svg{width:30px;height:30px;}
   }
 
   .burger{
