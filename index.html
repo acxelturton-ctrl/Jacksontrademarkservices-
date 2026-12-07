@@ -130,12 +130,12 @@
   .header-phone{
     display:flex;align-items:center;gap:8px;
     font-family:'Overpass';font-weight:800;font-size:.95rem;letter-spacing:.01em;
-    color:var(--white);background:var(--blue);
-    padding:10px 14px;border-radius:6px;border:2px solid var(--blue);
+    color:var(--blue);background:transparent;
+    padding:10px 6px;border-radius:6px;border:0;
     text-decoration:none;white-space:nowrap;
   }
   .header-phone svg{width:18px;height:18px;flex-shrink:0;}
-  .header-phone:hover, .header-phone:focus-visible{background:var(--blue-mid);border-color:var(--blue-mid);color:var(--white);}
+  .header-phone:hover, .header-phone:focus-visible{color:var(--blue-mid);}
   @media (max-width:480px){
     .header-phone span{display:none;}
     .header-phone{padding:12px;}
