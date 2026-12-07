@@ -606,15 +606,12 @@
 
 <main id="main">
 
-  <section class="hero" id="top" aria-roledescription="carousel" aria-label="JTS highlights">
+  <section class="hero" id="top" aria-label="JTS highlights">
     <div class="hero-slides" aria-hidden="true">
       <div class="hero-slide active" data-slide="0">
         <img src="hero-home.jpg" alt="" width="2400" height="1356">
         <video class="hero-video" autoplay muted loop playsinline preload="auto" tabindex="-1" poster="hero-home.jpg"><source src="hero-home-loop.webm" type="video/webm"><source src="hero-home-loop.mp4" type="video/mp4"></video>
       </div>
-      <div class="hero-slide" data-slide="1"><img src="hero-equipment-rental.jpg" alt="" width="2000" height="1333" loading="lazy" style="object-position:center 55%"></div>
-      <div class="hero-slide" data-slide="2"><img src="hero-emergency-response.jpg" alt="" width="1024" height="577" loading="lazy"></div>
-      <div class="hero-slide" data-slide="3"><img src="hero-planning.jpg" alt="" width="1290" height="1212" loading="lazy" style="object-position:center 30%"></div>
     </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -653,13 +650,13 @@
       </div>
     </div>
     <div class="wrap hero-controls">
-      <div class="hero-dots" role="group" aria-label="Choose slide">
-        <button type="button" class="dot active" aria-label="Slide 1: Union traffic control" aria-current="true"></button>
-        <button type="button" class="dot" aria-label="Slide 2: All of Ontario"></button>
-        <button type="button" class="dot" aria-label="Slide 3: On call 24/7"></button>
-        <button type="button" class="dot" aria-label="Slide 4: Traffic control planning"></button>
+      <div class="hero-dots" role="group" aria-label="Choose title">
+        <button type="button" class="dot active" aria-label="Title 1: Union traffic control" aria-current="true"></button>
+        <button type="button" class="dot" aria-label="Title 2: All of Ontario"></button>
+        <button type="button" class="dot" aria-label="Title 3: On call 24/7"></button>
+        <button type="button" class="dot" aria-label="Title 4: Traffic control planning"></button>
       </div>
-      <button type="button" class="hero-pause" aria-label="Pause slideshow"><span class="ic-pause" aria-hidden="true"></span></button>
+      <button type="button" class="hero-pause" aria-label="Pause titles"><span class="ic-pause" aria-hidden="true"></span></button>
     </div>
   </section>
 
@@ -935,24 +932,20 @@
   /* Hero slideshow */
   (function(){
     const hero=document.getElementById('top'); if(!hero) return;
-    const slides=[...hero.querySelectorAll('.hero-slide')];
     const copies=[...hero.querySelectorAll('.slide-copy')];
     const dots=[...hero.querySelectorAll('.hero-dots .dot')];
     const pauseBtn=hero.querySelector('.hero-pause');
-    const video=hero.querySelector('.hero-video');
     const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const DELAY=6500; let cur=0,timer=null,userPaused=reduce,hoverPaused=false;
     function show(n){
-      cur=(n+slides.length)%slides.length;
-      slides.forEach((el,k)=>el.classList.toggle('active',k===cur));
+      cur=(n+copies.length)%copies.length;
       copies.forEach((el,k)=>el.classList.toggle('active',k===cur));
       dots.forEach((el,k)=>{el.classList.toggle('active',k===cur);el.toggleAttribute('aria-current',k===cur);});
-      if(video&&!reduce){ if(cur===0){video.currentTime=0;video.play().catch(()=>{});} }
     }
     function stop(){clearTimeout(timer);timer=null;}
     function schedule(){stop(); if(userPaused||hoverPaused) return; timer=setTimeout(()=>{show(cur+1);schedule();},DELAY);}
     dots.forEach((d,k)=>d.addEventListener('click',()=>{show(k);schedule();}));
-    function syncPauseUi(){pauseBtn.classList.toggle('paused',userPaused);pauseBtn.setAttribute('aria-label',userPaused?'Play slideshow':'Pause slideshow');}
+    function syncPauseUi(){pauseBtn.classList.toggle('paused',userPaused);pauseBtn.setAttribute('aria-label',userPaused?'Play titles':'Pause titles');}
     pauseBtn.addEventListener('click',()=>{userPaused=!userPaused;syncPauseUi();schedule();});
     const copy=hero.querySelector('.hero-copy');
     copy.addEventListener('mouseenter',()=>{hoverPaused=true;stop();});
