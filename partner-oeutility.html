@@ -114,18 +114,31 @@
 
   .header-actions{display:flex;align-items:center;gap:10px;}
   .header-phone{
-    display:flex;align-items:center;gap:8px;
-    font-family:'Overpass';font-weight:800;font-size:1.3rem;letter-spacing:.01em;
+    display:inline-flex;align-items:center;
+    font-family:'Overpass';font-weight:800;font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase;
     color:var(--blue);background:transparent;
-    padding:10px 6px;border-radius:6px;border:0;
-    text-decoration:none;white-space:nowrap;
+    padding:10px 14px;border:0;border-radius:6px;
+    text-decoration:none;white-space:nowrap;line-height:1;
   }
-  .header-phone svg{width:26px;height:26px;flex-shrink:0;}
-  .header-phone:hover, .header-phone:focus-visible{color:var(--blue-mid);}
-  @media (max-width:480px){
-    .header-phone span{display:none;}
-    .header-phone{padding:10px;}
-    .header-phone svg{width:30px;height:30px;}
+  .header-phone:hover, .header-phone:focus-visible{color:var(--blue-mid);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;}
+  .brand{min-width:0;}
+  .header-actions{flex-shrink:0;}
+  @media (max-width:600px){
+    header .header-row{padding:8px 12px;gap:4px;}
+    header .brand{gap:9px;}
+    header .brand img{height:48px;width:48px;}
+    header .brand-text .t1{font-size:.9rem;line-height:1.08;letter-spacing:.02em;}
+    header .brand-text .t2{font-size:.56rem;letter-spacing:.06em;margin-top:2px;display:block;}
+    .header-actions{gap:0;}
+    .header-phone{padding:8px 8px;font-size:.84rem;letter-spacing:.1em;}
+    header .burger{width:46px;height:46px;}
+    header .burger span{width:22px;}
+  }
+  @media (max-width:420px){
+    header .brand-text .t1{font-size:.8rem;letter-spacing:.01em;}
+    header .brand-text .t2{display:none;}
+    .header-phone{padding:8px 6px;font-size:.78rem;letter-spacing:.08em;}
+    header .burger{width:44px;height:44px;}
   }
 
   .burger{
@@ -513,10 +526,7 @@
       </span>
     </a>
     <div class="header-actions">
-      <a class="header-phone" href="tel:19055353365">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span>(905) 535-3365</span>
-      </a>
+      <a class="header-phone" href="tel:19055353365" aria-label="Call Jackson Trademark Services at (905) 535-3365">Call Now</a>
       <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
